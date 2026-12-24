@@ -1,0 +1,12 @@
+* p-type OFET-like transistor + transimpedance amplifier readout
+.param vt=2
+.model OFET PMOS (LEVEL=1 VTO={-vt} KP=1.15e-9 LAMBDA=0.01)
+Vs s 0 20
+Vg g 0 10
+M1 x g s s OFET W=1000u L=50u
+E1 out 0 0 x 1e6
+Rf x out 1Meg
+Cf x out 1n
+.step param vt list 2 2.2 2.4 2.6
+.op
+.end
